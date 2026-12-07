@@ -4,7 +4,7 @@ import { Link } from "waku";
 const LinkContainer = ({ logo, label, link }) => {
   const isInternal = link?.startsWith("/");
   const className =
-    "inline-flex items-center gap-1 align-[-0.2em] px-1.5 py-px rounded bg-fill hover:bg-muted font-semibold whitespace-nowrap transition-colors";
+    "group press inline-flex items-center gap-1 align-[-0.2em] px-1.5 py-px rounded bg-fill hover:bg-muted font-semibold whitespace-nowrap";
 
   const content = (
     <>
@@ -13,7 +13,7 @@ const LinkContainer = ({ logo, label, link }) => {
         alt=""
         width={16}
         height={16}
-        className="w-4 h-4 shrink-0 rounded-[3px] object-cover outline outline-1 -outline-offset-1 outline-black/5"
+        className="w-4 h-4 shrink-0 rounded-[3px] object-cover outline outline-1 -outline-offset-1 outline-black/5 transition-transform duration-300 ease-[var(--ease-out)] group-hover:-rotate-8 group-hover:scale-110"
       />
       {label}
     </>

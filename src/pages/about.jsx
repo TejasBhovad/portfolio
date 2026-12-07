@@ -59,9 +59,9 @@ export default async function AboutPage() {
                   href={l.url}
                   target={external ? "_blank" : undefined}
                   rel={external ? "noopener noreferrer" : undefined}
-                  className="text-body font-semibold hover:underline underline-offset-4"
+                  className="text-body font-semibold"
                 >
-                  {l.name} {external && <span aria-hidden="true" className="text-ink-faint">↗</span>}
+                  <span className="draw-line">{l.name}</span> {external && <span aria-hidden="true" className="nudge nudge-ne text-ink-faint">↗</span>}
                 </a>
               </li>
             );

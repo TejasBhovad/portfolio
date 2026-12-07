@@ -19,9 +19,9 @@ const Navbar = () => {
       <Link
         to="/"
         aria-label="Tejas Bhovad, home"
-        className="flex shrink-0 items-center px-3 sm:px-4 text-body font-semibold hover:bg-muted transition-colors"
+        className="press-cell flex shrink-0 items-center px-3 sm:px-4 text-body font-semibold font-display hover:bg-muted"
       >
-        <span aria-hidden="true">
+        <span aria-hidden="true" className="press-label">
           tejas<span className="hidden min-[380px]:inline"> bhovad</span>
         </span>
       </Link>
@@ -33,11 +33,9 @@ const Navbar = () => {
               <Link
                 to={to}
                 aria-current={active ? "page" : undefined}
-                className={`flex h-12 items-center px-2.5 sm:px-4 text-body font-semibold underline-offset-[6px] decoration-2 hover:underline ${
-                  active ? "underline decoration-brand" : ""
-                }`}
+                className="flex h-12 items-center px-2.5 sm:px-4 text-body font-semibold font-display"
               >
-                {label}
+                <span className={`draw-line ${active ? "is-active" : ""}`}>{label}</span>
               </Link>
             </li>
           );

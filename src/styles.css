@@ -1,6 +1,7 @@
 @import "@fontsource/gabarito/latin-400.css";
 @import "@fontsource/gabarito/latin-600.css";
 @import "@fontsource/gabarito/latin-900.css";
+@import "@fontsource-variable/figtree/wght.css";
 @import "tailwindcss";
 @import "tw-animate-css";
 
@@ -101,6 +102,8 @@
 @theme inline {
   --color-brand: var(--brand);
   --font-gabarito: "Gabarito", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Gabarito", ui-sans-serif, system-ui, sans-serif;
+  --font-text: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -145,14 +148,13 @@
   }
 
   body {
-    @apply bg-background text-ink text-body font-gabarito;
-    /* Or hardcode if not using theme */
+    @apply bg-background text-ink text-body font-text;
   }
 }
 
-* {
-  font-family: var(--font-gabarito);
-}
+/* Two faces: Gabarito is the voice (name, headings, nav, link bars), Figtree carries the reading. */
+body { font-family: var(--font-text); font-optical-sizing: auto; }
+h1, h2, h3, .font-display { font-family: var(--font-display); }
 
 code, kbd, pre, .font-mono {
   font-family: ui-monospace, "SF Mono", Menlo, monospace;
@@ -173,18 +175,69 @@ code, kbd, pre, .font-mono {
   to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes ping-soft {
-  0% { transform: scale(1); opacity: 0.6; }
-  80%, 100% { transform: scale(2.4); opacity: 0; }
+/* Motion: one easing curve everywhere, quick in and soft landing. */
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
-.animate-fade-in { animation: fadeIn 0.4s ease-out both; }
-.animate-fade-in-2 { animation: fadeIn 0.3s ease-out 0.2s both; }
-.animate-slide-up-1 { animation: slideUp 0.4s ease-out 0.1s both; }
-.animate-slide-up-3 { animation: slideUp 0.4s ease-out 0.3s both; }
-.animate-slide-up-4 { animation: slideUp 0.4s ease-out 0.45s both; }
-.animate-slide-up-item { animation: slideUpSmall 0.3s ease-out both; }
-.animate-ping-soft { animation: ping-soft 1.8s cubic-bezier(0, 0, 0.2, 1) infinite; }
+.animate-fade-in { animation: fadeIn 0.5s var(--ease-out) both; }
+.animate-fade-in-2 { animation: fadeIn 0.5s var(--ease-out) 0.2s both; }
+.animate-slide-up-1 { animation: slideUp 0.6s var(--ease-out) 0.08s both; }
+.animate-slide-up-3 { animation: slideUp 0.6s var(--ease-out) 0.18s both; }
+.animate-slide-up-4 { animation: slideUp 0.6s var(--ease-out) 0.28s both; }
+.animate-slide-up-item { animation: slideUpSmall 0.4s var(--ease-out) both; }
+
+/* Underline that draws in from the left on hover; .is-active keeps it drawn. */
+.draw-line {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  padding-bottom: 2px;
+  background-size: 0% 2px;
+  transition: background-size 0.35s var(--ease-out), color 0.2s ease;
+}
+.draw-line.is-active { background-image: linear-gradient(var(--brand), var(--brand)); background-size: 100% 2px; }
+@media (hover: hover) { .draw-line:hover, a:hover > .draw-line { background-size: 100% 2px; } }
+
+/* Arrows lean toward where the link goes. */
+.nudge { display: inline-block; transition: transform 0.3s var(--ease-out); }
+@media (hover: hover) {
+  :is(a, button, summary):hover > .nudge-ne, :is(a, button):hover .nudge-ne { transform: translate(2px, -2px); }
+  :is(a, button):hover .nudge-e { transform: translateX(3px); }
+  :is(a, button):hover .nudge-w { transform: translateX(-3px); }
+}
+
+/* Press feedback: a small give under the finger, released with a soft spring. */
+.press { transition: transform 0.25s var(--ease-out), background-color 0.2s ease, color 0.2s ease; }
+.press:active { transform: scale(0.97); transition-duration: 0.08s; }
+.press-cell { transition: background-color 0.2s ease; }
+.press-cell > .press-label { display: inline-flex; align-items: center; gap: 0.25rem; transition: transform 0.25s var(--ease-out); }
+.press-cell:active { background-color: var(--color-line); }
+.press-cell:active > .press-label { transform: scale(0.95); transition-duration: 0.08s; }
+
+/* Images settle in slowly on hover. */
+.zoom-img { transition: transform 0.7s var(--ease-out); }
+@media (hover: hover) { .group:hover .zoom-img { transform: scale(1.035); } }
+
+/* Content below the fold rises in as it scrolls into view (no JS; ignored where unsupported). */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -194,7 +247,6 @@ code, kbd, pre, .font-mono {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .animate-ping-soft { animation: none !important; }
 }
 
 html {
@@ -222,7 +274,22 @@ body {
 /* expandable experience rows */
 details > summary { list-style: none; cursor: pointer; }
 details > summary::-webkit-details-marker { display: none; }
-details[open] .chev { transform: rotate(90deg); }
+.chev { transition: transform 0.35s var(--ease-out), color 0.2s ease; }
+details[open] .chev { transform: rotate(90deg); color: var(--color-ink); }
+summary:hover .chev { color: var(--color-ink); }
+
+/* Experience rows open and close smoothly instead of snapping. */
+@supports (interpolate-size: allow-keywords) {
+  :root { interpolate-size: allow-keywords; }
+  details::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition: block-size 0.4s var(--ease-out), content-visibility 0.4s allow-discrete;
+  }
+  details[open]::details-content { block-size: auto; }
+}
+details .details-body { transition: opacity 0.35s var(--ease-out), transform 0.4s var(--ease-out); opacity: 0; transform: translateY(-4px); }
+details[open] .details-body { opacity: 1; transform: none; }
 
 @media print {
   .no-print { display: none !important; }

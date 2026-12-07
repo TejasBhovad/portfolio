@@ -20,7 +20,7 @@ export const PageHeader = ({ back = { to: "/", label: "home" }, title, children 
   <header className="p-4 sm:p-6 flex flex-col gap-2 border-b-2 border-muted animate-fade-in">
     {back && (
       <Link to={back.to} className="no-print w-fit text-small text-ink-muted hover:text-ink transition-colors">
-        ← {back.label}
+        <span aria-hidden="true" className="nudge nudge-w">←</span> {back.label}
       </Link>
     )}
     <h1 className="text-display font-semibold">{title}</h1>
@@ -47,13 +47,13 @@ export const CellBar = ({ items, className = "", edge = "top" }) => (
     style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}
   >
     {items.map((it, i) => {
-      const cls = `flex items-center justify-center gap-1 text-body font-semibold hover:bg-muted transition-colors ${
+      const cls = `press-cell flex items-center justify-center text-body font-semibold font-display hover:bg-muted ${
         i < items.length - 1 ? "border-r-2 border-muted" : ""
       }`;
       if (it.to) {
         return (
           <Link key={it.label} to={it.to} className={cls}>
-            {it.label}
+            <span className="press-label">{it.label}</span>
           </Link>
         );
       }
@@ -67,8 +67,19 @@ export const CellBar = ({ items, className = "", edge = "top" }) => (
           rel={external ? "noopener noreferrer" : undefined}
           className={cls}
         >
-          {it.label}
-          {external && <span aria-hidden="true">↗</span>}
+          <span className="press-label">
+            {it.label}
+            {external && (
+              <span aria-hidden="true" className="nudge nudge-ne">
+                ↗
+              </span>
+            )}
+            {it.download && (
+              <span aria-hidden="true" className="nudge">
+                ↓
+              </span>
+            )}
+          </span>
         </a>
       );
     })}

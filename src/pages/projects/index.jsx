@@ -14,10 +14,10 @@ export default async function ProjectsPage() {
 
       <ul className="flex flex-col animate-slide-up-1">
         {projects.map((project) => (
-          <li key={project.slug} className="border-b-2 border-muted last:border-b-0">
+          <li key={project.slug} className="reveal border-b-2 border-muted last:border-b-0">
             <Link
               to={`/projects/${project.slug}`}
-              className="group grid sm:grid-cols-[16rem_1fr] hover:bg-fill transition-colors"
+              className="group grid sm:grid-cols-[16rem_1fr] hover:bg-fill active:bg-line transition-colors duration-300"
             >
               <div className="aspect-[40/21] overflow-hidden border-b-2 sm:border-b-0 sm:border-r-2 border-muted bg-fill grid place-items-center">
                 {project.cover ? (
@@ -28,7 +28,7 @@ export default async function ProjectsPage() {
                     alt=""
                     loading="lazy"
                     decoding="async"
-                    className="w-full h-full object-cover"
+                    className="zoom-img w-full h-full object-cover"
                   />
                 ) : (
                   <img
@@ -36,12 +36,15 @@ export default async function ProjectsPage() {
                     width={56}
                     height={56}
                     alt=""
-                    className="w-14 h-14 rounded-xl outline outline-1 -outline-offset-1 outline-black/10"
+                    className="zoom-img w-14 h-14 rounded-xl outline outline-1 -outline-offset-1 outline-black/10"
                   />
                 )}
               </div>
               <div className="flex flex-col justify-center gap-1 p-4 sm:p-6">
-                <h2 className="text-title font-semibold">{project.title}</h2>
+                <h2 className="text-title font-semibold">
+                  <span className="draw-line">{project.title}</span>{" "}
+                  <span aria-hidden="true" className="nudge nudge-e text-ink-faint group-hover:text-ink">→</span>
+                </h2>
                 <p className="text-body text-ink-muted text-pretty">{project.summary}</p>
                 <p className="text-small text-ink-muted">{project.year}</p>
               </div>
