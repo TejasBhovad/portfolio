@@ -5,6 +5,7 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
+  --brand: #00b3ff;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
@@ -76,6 +77,7 @@
 }
 
 @theme inline {
+  --color-brand: var(--brand);
   --font-gabarito: "Gabarito Variable", ui-sans-serif, system-ui, sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -130,68 +132,81 @@
   font-family: var(--font-gabarito);
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
+code, kbd, pre, .font-mono {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+}
 
-  to {
-    opacity: 1;
-  }
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 @keyframes slideUp {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes slideUpSmall {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes ping-soft {
+  0% { transform: scale(1); opacity: 0.6; }
+  80%, 100% { transform: scale(2.4); opacity: 0; }
+}
+
+.animate-fade-in { animation: fadeIn 0.4s ease-out both; }
+.animate-fade-in-2 { animation: fadeIn 0.3s ease-out 0.2s both; }
+.animate-slide-up-1 { animation: slideUp 0.4s ease-out 0.1s both; }
+.animate-slide-up-3 { animation: slideUp 0.4s ease-out 0.3s both; }
+.animate-slide-up-4 { animation: slideUp 0.4s ease-out 0.45s both; }
+.animate-slide-up-item { animation: slideUpSmall 0.3s ease-out both; }
+.animate-ping-soft { animation: ping-soft 1.8s cubic-bezier(0, 0, 0.2, 1) infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  .animate-ping-soft { animation: none !important; }
 }
 
-.animate-fade-in {
-  animation: fadeIn 0.4s ease-out forwards;
-  opacity: 0;
+html {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  scrollbar-gutter: stable;
 }
 
-.animate-fade-in-2 {
-  animation: fadeIn 0.3s ease-out 0.2s forwards;
-  opacity: 0;
+body {
+  overflow-x: clip;
 }
 
-.animate-slide-up-1 {
-  animation: slideUp 0.4s ease-out 0.1s forwards;
-  opacity: 0;
+::selection {
+  background: color-mix(in oklch, var(--brand) 22%, transparent);
 }
 
-.animate-slide-up-3 {
-  animation: slideUp 0.4s ease-out 0.3s forwards;
-  opacity: 0;
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+  border-radius: 2px;
 }
 
-.animate-slide-up-4 {
-  animation: slideUp 0.4s ease-out 0.45s forwards;
-  opacity: 0;
-}
+.tabular { font-variant-numeric: tabular-nums; }
 
-.animate-slide-up-item {
-  animation: slideUpSmall 0.3s ease-out forwards;
-  opacity: 0;
+/* expandable experience rows */
+details > summary { list-style: none; cursor: pointer; }
+details > summary::-webkit-details-marker { display: none; }
+details[open] .chev { transform: rotate(90deg); }
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; }
+  .print-plain { border: 0 !important; }
+  a { text-decoration: none; }
 }
 
 /* Prose styles for MDX content */

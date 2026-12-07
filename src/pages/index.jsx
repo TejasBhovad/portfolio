@@ -1,20 +1,31 @@
-import { readFileSync } from "fs";
 import { Link } from "waku";
 
 import Sphere from "../components/sphere";
-import { Footer } from "../components/footer";
 import LinkContainer from "../components/link-container";
+import { Section } from "../components/section";
+import { Stats } from "../components/stats";
+import { ProjectGrid } from "../components/project-card";
+import { CopyEmail } from "../components/copy-email";
+import { ExperienceList } from "../components/experience-list";
+import { Seo } from "../components/seo";
+import { getExperience, getProfile, getProjects } from "../lib/data";
 
 export default async function HomePage() {
-  const data = await getData();
-  const experience = await getExperience();
-  const projects = await getProjects();
+  const [profile, experience, projects] = await Promise.all([
+    getProfile(),
+    getExperience(),
+    getProjects(),
+  ]);
+
+  const title = "Tejas Bhovad · full-stack engineer";
 
   return (
-    <div className="min-h-[calc(100vh-9rem)] flex flex-col bg-background border-2 border-muted">
-      {/* Hero Section */}
-      <section className="w-full flex flex-col sm:flex-row sm:h-56 border-b-2 border-muted">
-        <div className="h-40 sm:h-full flex w-full sm:w-auto sm:aspect-square sm:border-r-2 border-b-0 border-muted animate-fade-in justify-center items-center">
+    <>
+      <Seo title={title} description={profile.bio} />
+
+      {/* Hero */}
+      <section className="w-full flex flex-col sm:flex-row border-b-2 border-muted">
+        <div className="h-40 sm:h-auto sm:w-56 shrink-0 flex justify-center items-center border-b-2 sm:border-b-0 sm:border-r-2 border-muted animate-fade-in overflow-hidden">
           <div className="block sm:hidden w-full">
             <Sphere
               width="100%"
@@ -33,143 +44,130 @@ export default async function HomePage() {
             <Sphere width={220} height={220} size={1.75} />
           </div>
         </div>
-        <div className="flex-1 flex flex-col justify-between w-full h-full items-start">
-          <div className="flex gap-2 flex-col p-4 sm:p-5 py-6 sm:py-5 animate-slide-up-1">
-            <span className="text-xl sm:text-3xl font-semibold">
-              I'm Tejas Bhovad
-            </span>
-            <span className="text-sm sm:text-base text-primary/50">
-              Mumbai, India
-            </span>
-            <span className="text-sm sm:text-base leading-relaxed">
-              Full stack developer who builds stuff that has real impact, mainly
-              with nextjs. I love to live on the cutting edge and try new
-              things.
-            </span>
+
+        <div className="flex-1 min-w-0 flex flex-col justify-between">
+          <div className="flex gap-2.5 flex-col p-4 sm:p-5 animate-slide-up-1">
+            <p className="flex items-center gap-2 text-xs sm:text-sm text-primary/60">
+              <span className="relative flex w-2 h-2" aria-hidden="true">
+                <span className="absolute inset-0 rounded-full bg-emerald-500 animate-ping-soft" />
+                <span className="relative w-2 h-2 rounded-full bg-emerald-500" />
+              </span>
+              {profile.status} · {profile.location}
+            </p>
+            <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight">I'm Tejas Bhovad</h1>
+            <p className="text-[15px] sm:text-base leading-relaxed text-primary/80 text-pretty">
+              Full-stack engineer who ships products people actually use. I built{" "}
+              <LinkContainer
+                logo="/images/mcrender-icon.png"
+                label="mcrender"
+                link="/projects/mcrender"
+              />{" "}
+              alone and grew it to <strong className="font-semibold text-primary">40K+ monthly users</strong>{" "}
+              with zero marketing spend.
+            </p>
           </div>
 
-          <div className="w-full flex h-12 border-t-2 border-muted animate-fade-in-2">
-            <div className="w-1/3 h-full border-r-2 border-muted">
-              <a
-                href="/RESUME_PUBLIC.pdf"
-                download="Tejas_Bhovad_Resume.pdf"
-                className="w-full flex items-center justify-center font-semibold h-full hover:bg-muted text-sm sm:text-base"
-              >
-                resume
-              </a>
-            </div>
-            <div className="w-1/3 h-full border-r-2 border-muted">
-              <a
-                href="https://github.com/TejasBhovad"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full flex items-center justify-center font-semibold h-full hover:bg-muted text-sm sm:text-base"
-              >
-                github
-              </a>
-            </div>
-            <div className="w-1/3 h-full">
-              <a
-                href="https://www.linkedin.com/in/tejas-bhovad/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full flex items-center justify-center font-semibold h-full hover:bg-muted text-sm sm:text-base"
-              >
-                linkedin
-              </a>
-            </div>
+          <div className="w-full grid grid-cols-3 h-12 border-t-2 border-muted animate-fade-in-2">
+            <Link
+              to="/resume"
+              className="flex items-center justify-center font-semibold h-full hover:bg-muted border-r-2 border-muted text-sm sm:text-base transition-colors"
+            >
+              resume
+            </Link>
+            <a
+              href="https://github.com/TejasBhovad"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-center font-semibold h-full hover:bg-muted border-r-2 border-muted text-sm sm:text-base transition-colors"
+            >
+              github
+            </a>
+            <a
+              href="https://www.linkedin.com/in/tejas-bhovad/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-center font-semibold h-full hover:bg-muted text-sm sm:text-base transition-colors"
+            >
+              linkedin
+            </a>
           </div>
         </div>
       </section>
 
-      {/* Experience Section */}
-      <section className="p-4 sm:p-6 flex flex-col gap-3 sm:gap-4 border-b-2 border-muted">
-        <span className="flex text-sm sm:text-base items-center gap-2 font-semibold animate-slide-up-3">
-          <div className="w-2 h-2 bg-primary rounded-[2px] rotate-45"></div>
-          Experience
-        </span>
-        <ul className="w-full h-fit flex flex-col gap-3 sm:gap-3">
-          {experience.map((exp, index) => (
-            <li
-              key={exp.title}
-              className="w-full flex sm:flex-row flex-col gap-1 sm:gap-0 animate-slide-up-item"
-              style={{ animationDelay: `${350 + index * 50}ms` }}
-            >
-              <div className="w-full sm:flex-1 flex justify-start items-center gap-1 sm:gap-1 flex-wrap text-sm sm:text-base">
-                <span>{exp.title}</span> <span>at</span>
-                <LinkContainer
-                  logo={`/images/${exp.logo}`}
-                  label={exp.company}
-                  link={exp.link}
-                  title={exp.title}
-                />
-              </div>
-              <div className="w-full sm:w-auto sm:min-w-[240px] text-sm sm:text-base text-primary/50 sm:text-right">
-                {exp.startDate} - {exp.endDate}
-              </div>
+      {/* Numbers */}
+      <Stats items={profile.stats} className="border-b-2 border-muted animate-fade-in-2" />
+
+      {/* Experience */}
+      <Section label="Experience" className="animate-slide-up-3">
+        <ExperienceList experience={experience} />
+      </Section>
+
+      {/* Projects */}
+      <Section label="What I have been building" className="animate-slide-up-4 border-b-0">
+        <ul className="flex flex-col gap-2">
+          {projects.map((project) => (
+            <li key={project.slug} className="text-[15px] sm:text-base leading-relaxed text-pretty">
+              {project.verb}{" "}
+              <LinkContainer
+                logo={`/images/${project.logo}`}
+                label={project.title}
+                link={`/projects/${project.slug}`}
+              />
+              , {project.blurb}
             </li>
           ))}
         </ul>
-      </section>
+      </Section>
+      <div className="border-y-2 border-muted">
+        <ProjectGrid projects={projects} />
+      </div>
 
-      {/* Projects Section */}
-      <section className="p-4 sm:p-6 flex flex-col gap-3 sm:gap-4 border-b-2 border-muted flex-1">
-        <span className="flex text-sm sm:text-base items-center gap-2 font-semibold animate-slide-up-4">
-          <div className="w-2 h-2 bg-primary rounded-[2px] rotate-45"></div>
-          What I have been building
-        </span>
-        <ul className="w-full h-fit flex flex-col gap-1">
-          {projects.map((project, index) => {
-            const taglineParts = project.tagline.split("<project>");
-            return (
-              <li
-                key={project.title}
-                className="w-full flex flex-col animate-slide-up-item"
-                style={{ animationDelay: `${500 + index * 50}ms` }}
-              >
-                <span className="flex items-center justify-start flex-wrap text-sm sm:text-base">
-                  {taglineParts[0]}
-                  <div className="mx-1 z-30">
-                    <LinkContainer
-                      logo={`/images/${project.logo}`}
-                      label={project.title}
-                      link={`/projects/${project.slug}`}
-                      title={project.title}
-                    />
-                  </div>
-                </span>
-                <span className="sm:-translate-y-6.75 translate-x-0.5 sm:translate-x-0 -translate-y-5.75 text-sm sm:text-base">
-                  <span className="text-primary/0">
-                    {taglineParts[0]} log ,{project.title}
-                  </span>
-                  {taglineParts[1]}
-                </span>
-              </li>
-            );
-          })}
+      {/* Recognition */}
+      <Section label="Recognition">
+        <ul className="flex flex-col gap-2">
+          {profile.recognition.map((r) => (
+            <li
+              key={r.title}
+              className="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-4 text-[15px] sm:text-base"
+            >
+              <span className="font-medium">{r.title}</span>
+              <span className="text-primary/55 sm:text-right">{r.detail}</span>
+            </li>
+          ))}
         </ul>
-      </section>
+      </Section>
 
-      {/* Footer - Pinned to bottom */}
-      <Footer />
-    </div>
+      {/* Contact */}
+      <section className="flex flex-col sm:flex-row">
+        <div className="flex-1 p-4 sm:p-6 flex flex-col gap-1.5">
+          <h2 className="text-xl sm:text-2xl font-semibold tracking-tight">hiring? let's talk.</h2>
+          <p className="text-[15px] sm:text-base text-primary/65 text-pretty">
+            Open to full-time engineering roles, remote or in Mumbai. Reach me at{" "}
+            <a
+              href={`mailto:${profile.email}`}
+              className="font-semibold text-primary underline underline-offset-4 decoration-primary/25 hover:decoration-primary whitespace-nowrap"
+            >
+              {profile.email}
+            </a>
+            .
+          </p>
+        </div>
+        <div className="grid grid-cols-2 sm:grid-cols-1 sm:w-44 h-12 sm:h-auto border-t-2 sm:border-t-0 sm:border-l-2 border-muted">
+          <a
+            href={`mailto:${profile.email}`}
+            className="flex items-center justify-center font-semibold hover:bg-muted border-r-2 sm:border-r-0 sm:border-b-2 border-muted transition-colors"
+          >
+            email me
+          </a>
+          <CopyEmail
+            email={profile.email}
+            className="flex items-center justify-center font-semibold hover:bg-muted transition-colors cursor-pointer"
+          />
+        </div>
+      </section>
+    </>
   );
 }
-
-const getData = async () => {
-  const file = readFileSync("./private/map.json", "utf8");
-  return JSON.parse(file);
-};
-
-const getExperience = async () => {
-  const file = readFileSync("./private/experience.json", "utf8");
-  return JSON.parse(file);
-};
-
-const getProjects = async () => {
-  const file = readFileSync("./private/projects.json", "utf8");
-  return JSON.parse(file);
-};
 
 export const getConfig = async () => {
   return {

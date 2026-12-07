@@ -1,100 +1,81 @@
-// Custom MDX components for styled content rendering
+import { Gallery } from "./figure";
+import { Loop } from "./loop";
+import { Stats } from "./stats";
+
+// Styled elements for project write-ups. Images, galleries and loops break out to the column edges.
 export const mdxComponents = {
-    // Headings
-    h1: ({ children }) => (
-        <h1 className="text-3xl sm:text-4xl font-bold mb-6 mt-8 first:mt-0">
-            {children}
-        </h1>
-    ),
-    h2: ({ children }) => (
-        <h2 className="text-2xl sm:text-3xl font-semibold mb-4 mt-8 flex items-center gap-2 text-left">
-            {children}
-        </h2>
-    ),
-    h3: ({ children }) => (
-        <h3 className="text-xl sm:text-2xl font-semibold mb-3 mt-6 text-left">{children}</h3>
-    ),
-    h4: ({ children }) => (
-        <h4 className="text-lg sm:text-xl font-semibold mb-2 mt-4 text-left">{children}</h4>
-    ),
+  Gallery,
+  Loop,
+  Stats: (props) => (
+    <div className="-mx-4 sm:-mx-6 -mt-4 sm:-mt-6 mb-6 sm:mb-8 w-[calc(100%+2rem)] sm:w-[calc(100%+3rem)] border-b-2 border-muted">
+      <Stats {...props} />
+    </div>
+  ),
 
-    // Paragraphs
-    p: ({ children }) => (
-        <p className="mb-4 leading-relaxed text-base sm:text-base text-left">{children}</p>
-    ),
+  h1: ({ children }) => (
+    <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-4 mt-8 first:mt-0">{children}</h2>
+  ),
+  h2: ({ children }) => (
+    <h2 className="flex items-center gap-2 text-xl sm:text-2xl font-semibold tracking-tight mb-3 mt-8 first:mt-0">
+      <span aria-hidden="true" className="w-2 h-2 bg-primary rounded-[2px] rotate-45 shrink-0" />
+      {children}
+    </h2>
+  ),
+  h3: ({ children }) => <h3 className="text-lg sm:text-xl font-semibold mb-2 mt-6">{children}</h3>,
 
-    // Lists
-    ul: ({ children }) => (
-        <ul className="mb-4 ml-0 pl-4 space-y-2 list-disc text-left">{children}</ul>
-    ),
-    ol: ({ children }) => (
-        <ol className="mb-4 ml-0 pl-5 space-y-2 list-decimal text-left">{children}</ol>
-    ),
-    li: ({ children }) => (
-        <li className="leading-relaxed text-left">
-            {children}
-        </li>
-    ),
+  p: ({ children }) => (
+    <p className="mb-4 leading-relaxed text-[15px] sm:text-base text-primary/80 max-w-[65ch] text-pretty has-[img]:max-w-none has-[img]:w-full has-[img]:mb-0">
+      {children}
+    </p>
+  ),
 
-    // Images
-    img: ({ src, alt, ...props }) => (
-        <div className="my-8 -mx-4 sm:-mx-6 w-[calc(100%+2rem)] sm:w-[calc(100%+3rem)]">
-            <img
-                src={src}
-                alt={alt}
-                className="w-full h-auto block border-y-2 border-muted object-cover"
-                {...props}
-            />
-            {alt && <span className="text-sm text-primary/50 text-left italic px-4 sm:px-6 mt-2 block">{alt}</span>}
-        </div>
-    ),
+  ul: ({ children }) => (
+    <ul className="mb-4 pl-5 space-y-2 list-disc marker:text-primary/30 max-w-[65ch]">{children}</ul>
+  ),
+  ol: ({ children }) => (
+    <ol className="mb-4 pl-5 space-y-2 list-decimal marker:text-primary/40 max-w-[65ch]">{children}</ol>
+  ),
+  li: ({ children }) => (
+    <li className="leading-relaxed text-[15px] sm:text-base text-primary/80 text-pretty">{children}</li>
+  ),
 
-    // Links
-    a: ({ href, children }) => (
-        <a
-            href={href}
-            className="text-primary underline hover:text-primary/70 transition-colors"
-            target={href?.startsWith("http") ? "_blank" : undefined}
-            rel={href?.startsWith("http") ? "noopener noreferrer" : undefined}
-        >
-            {children}
-        </a>
-    ),
+  // Markdown images arrive wrapped in <p>, so this uses block spans instead of <figure>.
+  img: ({ src, alt }) => (
+    <span className="block my-6 sm:my-8 -mx-4 sm:-mx-6 w-[calc(100%+2rem)] sm:w-[calc(100%+3rem)] max-w-none border-y-2 border-muted">
+      <img src={src} alt={alt} loading="lazy" decoding="async" className="w-full h-auto block bg-muted" />
+      {alt && (
+        <span className="block text-xs sm:text-sm text-primary/55 px-4 sm:px-6 py-2 border-t-2 border-muted">
+          {alt}
+        </span>
+      )}
+    </span>
+  ),
 
-    // Code
-    code: ({ children, className }) => {
-        const isInline = !className;
-        if (isInline) {
-            return (
-                <code className="bg-muted px-1.5 py-0.5 rounded text-sm font-mono">
-                    {children}
-                </code>
-            );
-        }
-        return (
-            <code className="block bg-muted p-4 rounded border-2 border-muted overflow-x-auto text-sm font-mono mb-4">
-                {children}
-            </code>
-        );
-    },
+  a: ({ href, children }) => (
+    <a
+      href={href}
+      className="font-medium text-primary underline underline-offset-4 decoration-primary/25 hover:decoration-primary transition-colors"
+      target={href?.startsWith("http") ? "_blank" : undefined}
+      rel={href?.startsWith("http") ? "noopener noreferrer" : undefined}
+    >
+      {children}
+    </a>
+  ),
 
-    pre: ({ children }) => <pre className="mb-4">{children}</pre>,
+  code: ({ children, className }) => {
+    if (!className) {
+      return <code className="bg-muted px-1.5 py-0.5 rounded text-[0.85em]">{children}</code>;
+    }
+    return (
+      <code className="block bg-muted p-4 rounded overflow-x-auto text-sm mb-4">{children}</code>
+    );
+  },
+  pre: ({ children }) => <pre className="mb-4 w-full">{children}</pre>,
 
-    // Blockquotes
-    blockquote: ({ children }) => (
-        <blockquote className="border-l-4 border-primary pl-4 py-2 mb-4 italic text-primary/70">
-            {children}
-        </blockquote>
-    ),
-
-    // Horizontal Rule
-    hr: () => <hr className="border-t-2 border-muted my-8" />,
-
-    // Strong/Bold
-    strong: ({ children }) => (
-        <strong className="font-semibold">{children}</strong>
-    ),
-
-    // Emphasis/Italic
-    em: ({ children }) => <em className="italic">{children}</em>,
+  blockquote: ({ children }) => (
+    <blockquote className="border-l-2 border-primary/30 pl-4 py-1 mb-4 text-primary/70">{children}</blockquote>
+  ),
+  hr: () => <hr className="w-full border-t-2 border-muted my-8" />,
+  strong: ({ children }) => <strong className="font-semibold text-primary">{children}</strong>,
+  em: ({ children }) => <em className="italic">{children}</em>,
 };

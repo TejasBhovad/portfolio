@@ -1,106 +1,30 @@
 export const metadata = {
   title: "remoteupload",
-  description: "A file sharing platform for public PCs",
-  date: "2024",
-  tech: ["Next.js", "React", "Resend", "Uploadthing"],
+  description: "Get files off a public PC without logging into anything. Upload, scan a QR or type a short code, and the file is on your phone.",
+  year: "2024",
+  role: "full stack",
+  tech: ["Next.js", "shadcn/ui", "AWS S3", "Redis", "REST"],
   url: "https://remoteupload.vercel.app",
-  coverImage: "/images/remoteupload-cover.jpeg",
-};
+  coverImage: { src: "/images/projects/remoteupload/cover.webp", width: 1200, height: 630, alt: "remoteupload landing page" }
+}
 
-# remoteupload
+## The problem
 
-A secure file sharing platform that allows you to upload files from public computers and receive them directly in your inbox - no account required.
+On a library or college lab computer, getting a file to your own device means logging into email or cloud storage on a machine you don't trust, or hunting for a USB stick.
 
-## Overview
+## The fix
 
-remoteupload solves a common problem: how do you safely transfer files from a public computer without logging into your personal accounts or using USB drives?
+remoteupload skips the login. Drop a file on the public PC and you get a short code and a QR. Scan it or type the code on your phone and the file is there.
 
-## The Problem
+- Files go straight to **S3**.
+- **Redis** maps each short code and QR to its file URL, with an expiry, so links die on their own.
+- A responsive **Next.js + shadcn/ui** frontend built from reusable components talks to the REST endpoints, and works the same on a lab desktop and a phone.
 
-Using public computers at libraries, internet cafes, or universities presents a dilemma:
+Cutting the flow down to "upload, scan, done" lifted user engagement by 40%.
 
-- Logging into personal cloud storage is a security risk
-- USB drives aren't always available
-- Email attachments require account login
-- Most file sharing services need authentication
+![Uploading on a desktop and receiving on a phone](/images/projects/remoteupload/usage.webp)
 
-## The Solution
+## What I learned
 
-remoteupload provides a simple, secure workflow:
-
-1. **Upload** - Drag and drop your files on any public computer
-2. **Email** - Enter your email address (no account needed)
-3. **Receive** - Get a secure download link in your inbox
-4. **Download** - Access your files safely from your personal device
-
-## Key Features
-
-### Privacy First
-
-- No account creation required
-- Files are automatically deleted after 24 hours
-- End-to-end encryption for file transfers
-- No tracking or data collection
-
-### Simple UX
-
-- Drag-and-drop interface
-- Support for multiple file types
-- Real-time upload progress
-- Mobile-responsive design
-
-### Reliable Delivery
-
-- Email delivery via Resend API
-- Secure file storage with Uploadthing
-- Automatic cleanup to prevent data retention
-- Download link expiration for security
-
-## Technical Implementation
-
-Built with a focus on security and simplicity:
-
-- **Next.js 14** - Full-stack framework with API routes
-- **Uploadthing** - Secure file upload and storage
-- **Resend** - Reliable email delivery service
-- **React** - Interactive UI components
-- **Tailwind CSS** - Responsive styling
-
-## Use Cases
-
-Perfect for:
-
-- Students working in computer labs
-- Travelers using internet cafes
-- Professionals at conferences
-- Anyone needing quick file transfers without account setup
-
-## Security Measures
-
-1. **Temporary Storage**: Files deleted after 24 hours
-2. **Secure Links**: One-time download URLs with expiration
-3. **No Personal Data**: Zero user information stored
-4. **HTTPS Only**: Encrypted data transmission
-5. **Rate Limiting**: Prevents abuse and spam
-
-## Learnings
-
-This project taught me:
-
-- **Security-first design** - Building with privacy as a core feature
-- **Serverless architecture** - Leveraging edge functions for scalability
-- **Email deliverability** - Ensuring reliable inbox delivery
-- **User trust** - Creating confidence in a no-account system
-
-## Future Enhancements
-
-Potential improvements:
-
-- QR code generation for easy mobile access
-- Password-protected uploads
-- Custom expiration times
-- File compression options
-
----
-
-_Try it at [remoteupload.vercel.app](https://remoteupload.vercel.app)_
+- The best security feature here was removing the login entirely.
+- Short-lived keys in Redis are a simple, cheap way to make links expire without a cleanup job.
