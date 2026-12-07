@@ -1,6 +1,7 @@
 import { Link } from "waku";
 import { Seo } from "../components/seo";
-import { SectionLabel } from "../components/section";
+import { Section, PageHeader, CellBar } from "../components/section";
+import { Skills } from "../components/skills";
 import { getExperience, getProfile } from "../lib/data";
 
 const PDF = "/Tejas_Bhovad_Resume.pdf";
@@ -26,20 +27,13 @@ const resumeProjects = [
   },
 ];
 
-const Block = ({ label, children }) => (
-  <section className="p-4 sm:p-6 flex flex-col gap-3 sm:gap-4 border-b-2 border-muted break-inside-avoid-page">
-    <SectionLabel>{label}</SectionLabel>
-    {children}
-  </section>
-);
-
 const Row = ({ title, sub, right, rightSub }) => (
   <div className="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-4">
     <div className="flex flex-col min-w-0">
-      <span className="font-semibold">{title}</span>
-      {sub && <span className="text-[15px] text-primary/65">{sub}</span>}
+      <span className="text-body font-semibold">{title}</span>
+      {sub && <span className="text-body text-ink-muted">{sub}</span>}
     </div>
-    <div className="flex flex-row sm:flex-col gap-2 sm:gap-0 sm:items-end text-sm sm:text-[15px] text-primary/50 tabular whitespace-nowrap">
+    <div className="flex flex-row flex-wrap sm:flex-col gap-x-2 sm:items-end text-small text-ink-muted tabular sm:whitespace-nowrap sm:pt-0.5">
       <span>{right}</span>
       {rightSub && (
         <>
@@ -52,9 +46,9 @@ const Row = ({ title, sub, right, rightSub }) => (
 );
 
 const Points = ({ items }) => (
-  <ul className="flex flex-col gap-1.5 list-disc pl-5 marker:text-primary/30">
+  <ul className="flex flex-col gap-1.5 list-disc pl-5 marker:text-ink-faint">
     {items.map((p) => (
-      <li key={p} className="text-sm sm:text-[15px] text-primary/80 leading-relaxed text-pretty">
+      <li key={p} className="text-body text-ink-muted text-pretty">
         {p}
       </li>
     ))}
@@ -73,71 +67,56 @@ export default async function ResumePage() {
         path="/resume"
       />
 
-      <header className="border-b-2 border-muted">
-        <div className="p-4 sm:p-6 flex flex-col gap-1.5 animate-fade-in">
-          <Link to="/" className="no-print w-fit text-sm text-primary/50 hover:text-primary transition-colors">
-            ← home
-          </Link>
-          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">{profile.name}</h1>
-          <p className="text-[15px] sm:text-base text-primary/70">
-            Full-stack engineer · {profile.location} ·{" "}
-            <a href={`mailto:${profile.email}`} className="underline underline-offset-4 decoration-primary/25 hover:decoration-primary whitespace-nowrap">
-              {profile.email}
-            </a>
-          </p>
-        </div>
-        <div className="no-print grid grid-cols-2 border-t-2 border-muted h-12">
-          <a
-            href={PDF}
-            download="Tejas_Bhovad_Resume.pdf"
-            className="flex items-center justify-center gap-1.5 font-semibold hover:bg-muted border-r-2 border-muted transition-colors"
-          >
-            download pdf <span aria-hidden="true">↓</span>
-          </a>
-          <a
-            href={PDF}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-center gap-1.5 font-semibold hover:bg-muted transition-colors"
-          >
-            open pdf <span aria-hidden="true">↗</span>
-          </a>
-        </div>
-      </header>
+      <PageHeader title={profile.name}>
+        Full-stack engineer · {profile.location} ·{" "}
+        <a
+          href={`mailto:${profile.email}`}
+          className="text-ink underline underline-offset-4 decoration-ink-faint hover:decoration-ink whitespace-nowrap"
+        >
+          {profile.email}
+        </a>
+      </PageHeader>
+      <CellBar
+        edge="bottom"
+        items={[
+          { label: "download pdf", href: PDF, download: "Tejas_Bhovad_Resume.pdf" },
+          { label: "open pdf", href: PDF, newTab: true },
+        ]}
+      />
 
       <div className="animate-slide-up-1">
-        <Block label="Education">
+        <Section label="Education" className="break-inside-avoid-page">
           <Row
             title={profile.education.school}
             sub={`${profile.education.degree} · ${profile.education.grade}`}
             right={profile.education.dates}
             rightSub={profile.education.location}
           />
-        </Block>
+        </Section>
 
-        <Block label="Experience">
-          <div className="flex flex-col gap-5">
+        <Section label="Experience">
+          <div className="flex flex-col gap-6">
             {roles.map((e) => (
-              <div key={e.company} className="flex flex-col gap-2">
+              <div key={e.company} className="flex flex-col gap-2 break-inside-avoid-page">
                 <Row title={e.company} sub={e.title} right={`${e.startDate} – ${e.endDate}`} rightSub={e.location} />
                 <Points items={e.points} />
               </div>
             ))}
           </div>
-        </Block>
+        </Section>
 
-        <Block label="Projects">
-          <div className="flex flex-col gap-5">
+        <Section label="Projects">
+          <div className="flex flex-col gap-6">
             {resumeProjects.map((p) => (
-              <div key={p.slug} className="flex flex-col gap-2">
+              <div key={p.slug} className="flex flex-col gap-2 break-inside-avoid-page">
                 <div className="flex items-baseline justify-between gap-4">
-                  <span>
+                  <span className="text-body">
                     <span className="font-semibold">{p.title}</span>{" "}
-                    <span className="text-primary/55">· {p.kind}</span>
+                    <span className="text-ink-muted">· {p.kind}</span>
                   </span>
                   <Link
                     to={`/projects/${p.slug}`}
-                    className="no-print text-sm font-semibold text-primary/50 hover:text-primary whitespace-nowrap"
+                    className="no-print text-small text-ink-muted hover:text-ink whitespace-nowrap transition-colors"
                   >
                     case study →
                   </Link>
@@ -146,34 +125,20 @@ export default async function ResumePage() {
               </div>
             ))}
           </div>
-        </Block>
+        </Section>
 
-        <Block label="Leadership & activities">
+        <Section label="Leadership & activities" className="break-inside-avoid-page">
           <Points
             items={[
               "Finalist in the PIWOT Imagine Hackathon (top 2% of 15,000+ participants) and 6th in GDSC Hackaloud among 200+ teams.",
               "Authored a peer-reviewed paper accepted at Springer's BIDA conference.",
             ]}
           />
-        </Block>
+        </Section>
 
-        <section className="p-4 sm:p-6 flex flex-col gap-3 sm:gap-4">
-          <SectionLabel>Technical skills</SectionLabel>
-          <dl className="flex flex-col gap-3">
-            {profile.skills.map((g) => (
-              <div key={g.group} className="flex flex-col sm:flex-row gap-1.5 sm:gap-4">
-                <dt className="sm:w-28 shrink-0 text-sm sm:text-[15px] text-primary/50 pt-0.5">{g.group}</dt>
-                <dd className="flex flex-wrap gap-1.5">
-                  {g.items.map((s) => (
-                    <span key={s} className="text-sm px-2 py-0.5 rounded bg-muted">
-                      {s}
-                    </span>
-                  ))}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </section>
+        <Section label="Technical skills" className="break-inside-avoid-page" last>
+          <Skills skills={profile.skills} />
+        </Section>
       </div>
     </>
   );

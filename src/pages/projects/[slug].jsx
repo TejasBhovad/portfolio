@@ -25,8 +25,8 @@ export default async function ProjectPage({ slug }) {
     return (
       <div className="flex-1 flex flex-col items-center justify-center gap-4 p-10 text-center">
         <title>Not found · Tejas Bhovad</title>
-        <h1 className="text-3xl font-bold">project not found</h1>
-        <a href="/projects" className="underline underline-offset-4 font-semibold">
+        <h1 className="text-display font-semibold">project not found</h1>
+        <a href="/projects" className="font-semibold underline underline-offset-4">
           ← all projects
         </a>
       </div>
@@ -34,7 +34,6 @@ export default async function ProjectPage({ slug }) {
   }
 
   const index = projects.findIndex((p) => p.slug === slug);
-  const entry = projects[index];
   const prev = projects[index - 1];
   const next = projects[index + 1];
   const { Content, metadata } = project;
@@ -52,7 +51,6 @@ export default async function ProjectPage({ slug }) {
       />
       <ProjectLayout
         metadata={metadata}
-        logo={entry ? `/images/${entry.logo}` : null}
         prev={prev}
         next={next}
       >

@@ -5,23 +5,16 @@ export const metadata = {
   role: "solo · design, frontend, backend",
   tech: ["Next.js", "Three.js", "React Three Fiber", "Polar", "Postgres", "Web Workers"],
   url: "https://mcrender.net",
-  coverImage: { src: "/images/projects/mcrender/editor.webp", width: 1600, height: 1000, alt: "The mcrender thumbnail editor with a posed player, an army of zombies and a 1 VS 200 title" }
+  coverImage: { src: "/images/projects/mcrender.webp", width: 1200, height: 630, alt: "mcrender: posed Minecraft player renders" }
 }
 
-<Stats items={[
-  { value: "100K+", label: "unique visitors" },
-  { value: "40K+", label: "monthly users" },
-  { value: "50K+", label: "renders" },
-  { value: "$0", label: "spent on marketing" }
-]} />
-
 ## What it is
+
+mcrender has had 100K+ unique visitors, 40K+ monthly users and 50K+ renders, all without a marketing budget.
 
 Minecraft YouTubers spend hours in Blender posing a character for one thumbnail. mcrender does it in the browser: type a username, pose the skin in 3D, and download. Under a minute, no Blender.
 
 It started as a skin renderer. It's now a full thumbnail editor with a pose studio, schematic builds, mobs and items from your own resource packs, effects, masks, size variants, and export to PNG up to 4K or a layered PSD. I designed and built all of it on my own and run it as a paid product on Polar.
-
-<Loop src="/images/projects/mcrender/editor-loop.mp4" poster="/images/projects/mcrender/editor-loop.webp" width={960} height={624} caption="Building a thumbnail from username to export in the editor" />
 
 ## The hard parts
 
@@ -32,10 +25,10 @@ It started as a skin renderer. It's now a full thumbnail editor with a pose stud
 **Staying fast on weak devices.** Most of the audience is on school laptops and phones. I profiled in DevTools, found the bottleneck was asset loading and caching rather than the render loop, and fixed that instead of micro-optimising frames. That work is a big part of why growth stuck.
 
 <Gallery items={[
-  { src: "/images/projects/mcrender/pose.webp", width: 1200, height: 900, alt: "Pose studio: rotating limbs with sliders" },
-  { src: "/images/projects/mcrender/build.webp", width: 1200, height: 900, alt: "Placing a schematic build behind players" },
-  { src: "/images/projects/mcrender/effects.webp", width: 1200, height: 900, alt: "3D titles and glow effects" },
-  { src: "/images/projects/mcrender/world-studio.webp", width: 1280, height: 536, alt: "World Studio: a camera inside an imported world" }
+  { src: "/images/projects/mcrender-renders.webp", alt: "Player renders" },
+  { src: "/images/projects/mcrender-avatars.webp", alt: "Avatar maker" },
+  { src: "/images/projects/mcrender-armor.webp", alt: "Armor trims" },
+  { src: "/images/projects/mcrender-thumbnails.webp", alt: "Thumbnails made with the editor" }
 ]} />
 
 ## Making it pay for itself
@@ -43,15 +36,6 @@ It started as a skin renderer. It's now a full thumbnail editor with a pose stud
 mcrender runs on Polar with a free tier and two paid plans. I added regional pricing so creators outside the US see fair prices, abandoned-checkout recovery, and cancel offers. That recovery work later became its own product, [snagr](/projects/snagr).
 
 It also speaks to AI assistants: an MCP server, `llms.txt` and an OpenAPI spec mean ChatGPT and Claude can render skins and point people to the site. Search and AI answers bring in the traffic; there is no ad budget.
-
-## What people make with it
-
-<Gallery items={[
-  { src: "/images/projects/mcrender/feed-1.webp", width: 960, height: 540, alt: "100 Days Minecraft Cobblemon" },
-  { src: "/images/projects/mcrender/feed-2.webp", width: 960, height: 540, alt: "Prison Civilization" },
-  { src: "/images/projects/mcrender/feed-3.webp", width: 960, height: 540, alt: "Manhunt" },
-  { src: "/images/projects/mcrender/workflow.webp", width: 1200, height: 750, alt: "One editor for the whole job" }
-]} />
 
 ## What I learned
 
