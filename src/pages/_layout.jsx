@@ -3,29 +3,42 @@ import Navbar from "../components/navbar";
 import { Footer } from "../components/footer";
 import { TriCol } from "../components/tricol";
 import { getProfile, SITE_URL } from "../lib/data";
+import { PERSON_ID, WEBSITE_ID } from "../components/seo";
 
 export default async function RootLayout({ children }) {
   const profile = await getProfile();
 
+  // Site-wide identity, referenced by @id from page-level JSON-LD.
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Person",
-    name: profile.name,
-    url: SITE_URL,
-    email: `mailto:${profile.email}`,
-    jobTitle: "Full-stack software engineer",
-    address: { "@type": "PostalAddress", addressLocality: "Mumbai", addressCountry: "IN" },
-    alumniOf: profile.education.school,
-    sameAs: profile.links.filter((l) => l.url.startsWith("http")).map((l) => l.url),
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": PERSON_ID,
+        name: profile.name,
+        url: SITE_URL,
+        image: `${SITE_URL}/icon-512.png`,
+        email: `mailto:${profile.email}`,
+        jobTitle: "Full-stack software engineer",
+        description: profile.bio,
+        address: { "@type": "PostalAddress", addressLocality: "Mumbai", addressCountry: "IN" },
+        alumniOf: { "@type": "CollegeOrUniversity", name: profile.education.school },
+        knowsAbout: profile.skills.flatMap((g) => g.items),
+        sameAs: profile.links.filter((l) => l.url.startsWith("http")).map((l) => l.url),
+      },
+      {
+        "@type": "WebSite",
+        "@id": WEBSITE_ID,
+        url: SITE_URL,
+        name: "Tejas Bhovad",
+        inLanguage: "en",
+        publisher: { "@id": PERSON_ID },
+      },
+    ],
   };
 
   return (
     <div className="min-h-dvh flex flex-col bg-background text-foreground antialiased">
-      <link rel="icon" type="image/png" href="/images/favicon.png" />
-      <link rel="apple-touch-icon" href="/images/favicon.png" />
-      <meta property="og:site_name" content="Tejas Bhovad" />
-      <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:creator" content="@tejas_bhovad" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

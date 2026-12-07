@@ -1,5 +1,5 @@
 import { Link } from "waku";
-import { Seo } from "../components/seo";
+import { Seo, PERSON_ID, breadcrumbs } from "../components/seo";
 import { Section, PageHeader, CellBar } from "../components/section";
 import { Skills } from "../components/skills";
 import { getExperience, getProfile } from "../lib/data";
@@ -63,8 +63,13 @@ export default async function ResumePage() {
     <>
       <Seo
         title="Resume · Tejas Bhovad"
-        description="Full-stack engineer. Weatherford, Vector Consulting, Vigovia. Built mcrender to 40K+ monthly users. B.Tech CSE, CGPA 9.74."
+        description="Resume of Tejas Bhovad, full-stack engineer: Weatherford, Vector Consulting, Vigovia. Built mcrender to 40K+ monthly users. B.Tech CSE, CGPA 9.74."
         path="/resume"
+        type="profile"
+        jsonLd={[
+          { "@type": "ProfilePage", url: "https://tejasbhovad.com/resume", name: "Resume", mainEntity: { "@id": PERSON_ID } },
+          breadcrumbs([["Home", "/"], ["Resume", "/resume"]]),
+        ]}
       />
 
       <PageHeader title={profile.name}>

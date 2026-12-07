@@ -1,5 +1,5 @@
 import { Link } from "waku";
-import { Seo } from "../components/seo";
+import { Seo, breadcrumbs } from "../components/seo";
 import { Section, PageHeader } from "../components/section";
 
 const posts = [
@@ -16,7 +16,12 @@ export default async function WritingPage() {
   const description = "Notes and write-ups on things I've built.";
   return (
     <>
-      <Seo title="Writing · Tejas Bhovad" description={description} path="/writing" />
+      <Seo
+        title="Writing · Tejas Bhovad"
+        description="Writing by Tejas Bhovad, full-stack engineer: notes on building and shipping docs sites, and links to the longer project write-ups."
+        path="/writing"
+        jsonLd={breadcrumbs([["Home", "/"], ["Writing", "/writing"]])}
+      />
       <PageHeader title="writing">
         {description} The longer stories live in the{" "}
         <Link to="/projects" className="text-ink underline underline-offset-4 decoration-ink-faint hover:decoration-ink">
