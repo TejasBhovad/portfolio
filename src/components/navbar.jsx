@@ -5,7 +5,6 @@ const links = [
   { to: "/about", label: "about" },
   { to: "/projects", label: "projects" },
   { to: "/writing", label: "writing" },
-  { to: "/resume", label: "resume" },
 ];
 
 const Navbar = () => {
@@ -20,21 +19,21 @@ const Navbar = () => {
       <Link
         to="/"
         aria-label="Tejas Bhovad, home"
-        className="flex shrink-0 items-center px-2.5 min-[360px]:px-3 sm:px-4 font-semibold h-full hover:bg-muted transition-colors"
+        className="flex shrink-0 items-center px-3 sm:px-4 text-body font-semibold hover:bg-muted transition-colors"
       >
-        <span className="min-[420px]:hidden" aria-hidden="true">tb</span>
-        <span className="hidden min-[420px]:inline sm:hidden" aria-hidden="true">tejas</span>
-        <span className="hidden sm:inline" aria-hidden="true">tejas bhovad</span>
+        <span aria-hidden="true">
+          tejas<span className="hidden min-[380px]:inline"> bhovad</span>
+        </span>
       </Link>
-      <ul className="flex min-w-0 sm:gap-1 pr-1 sm:pr-2">
+      <ul className="flex min-w-0 pr-1 sm:pr-2">
         {links.map(({ to, label }) => {
           const active = isActive(to);
           return (
-            <li key={to} className="h-full">
+            <li key={to}>
               <Link
                 to={to}
                 aria-current={active ? "page" : undefined}
-                className={`flex h-full items-center px-1.5 min-[360px]:px-2 min-[420px]:px-2.5 sm:px-4 text-[15px] sm:text-base font-semibold underline-offset-[6px] decoration-2 hover:underline ${
+                className={`flex h-12 items-center px-2.5 sm:px-4 text-body font-semibold underline-offset-[6px] decoration-2 hover:underline ${
                   active ? "underline decoration-brand" : ""
                 }`}
               >

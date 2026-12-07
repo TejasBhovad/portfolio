@@ -1,30 +1,54 @@
 import { Link } from "waku";
-import { ProjectGrid } from "../../components/project-card";
+import { PageHeader } from "../../components/section";
 import { Seo } from "../../components/seo";
 import { getProjects } from "../../lib/data";
 
 export default async function ProjectsPage() {
   const projects = await getProjects();
-  const description = "Products I've designed, built and shipped, from a 40K-user 3D renderer to revenue recovery for Polar stores.";
+  const description = "Things I've built and shipped.";
 
   return (
     <>
       <Seo title="Projects · Tejas Bhovad" description={description} path="/projects" />
+      <PageHeader title="projects">{description}</PageHeader>
 
-      <section className="w-full border-b-2 border-muted p-4 sm:p-6 flex flex-col gap-2">
-        <Link
-          to="/"
-          className="w-fit text-sm text-primary/50 hover:text-primary transition-colors animate-fade-in"
-        >
-          ← home
-        </Link>
-        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight animate-slide-up-1">projects</h1>
-        <p className="text-[15px] sm:text-base text-primary/70 text-pretty animate-slide-up-1">{description}</p>
-      </section>
-
-      <div className="animate-slide-up-3">
-        <ProjectGrid projects={projects} eagerFirst />
-      </div>
+      <ul className="flex flex-col animate-slide-up-1">
+        {projects.map((project) => (
+          <li key={project.slug} className="border-b-2 border-muted last:border-b-0">
+            <Link
+              to={`/projects/${project.slug}`}
+              className="group grid sm:grid-cols-[16rem_1fr] hover:bg-fill transition-colors"
+            >
+              <div className="aspect-[40/21] overflow-hidden border-b-2 sm:border-b-0 sm:border-r-2 border-muted bg-fill grid place-items-center">
+                {project.cover ? (
+                  <img
+                    src={project.cover.src}
+                    width={project.cover.width}
+                    height={project.cover.height}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <img
+                    src={`/images/${project.logo}`}
+                    width={56}
+                    height={56}
+                    alt=""
+                    className="w-14 h-14 rounded-xl outline outline-1 -outline-offset-1 outline-black/10"
+                  />
+                )}
+              </div>
+              <div className="flex flex-col justify-center gap-1 p-4 sm:p-6">
+                <h2 className="text-title font-semibold">{project.title}</h2>
+                <p className="text-body text-ink-muted text-pretty">{project.summary}</p>
+                <p className="text-small text-ink-muted">{project.year}</p>
+              </div>
+            </Link>
+          </li>
+        ))}
+      </ul>
     </>
   );
 }
