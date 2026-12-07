@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /RSC/
+
+Sitemap: https://tejasbhovad.com/sitemap.xml

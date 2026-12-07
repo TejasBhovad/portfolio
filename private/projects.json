@@ -1,0 +1,87 @@
+[
+  {
+    "title": "mcrender",
+    "slug": "mcrender",
+    "logo": "mcrender-icon.png",
+    "url": "https://mcrender.net",
+    "verb": "scaled",
+    "blurb": "a Minecraft thumbnail maker and 3D skin renderer, to 40K+ monthly users with zero marketing spend",
+    "summary": "Minecraft thumbnail maker and 3D skin renderer in the browser.",
+    "role": "solo · design, frontend, backend",
+    "year": "2025 – now",
+    "tech": [
+      "Next.js",
+      "Three.js",
+      "React Three Fiber",
+      "Polar",
+      "Postgres"
+    ],
+    "cover": {
+      "src": "/images/projects/mcrender.webp",
+      "width": 1200,
+      "height": 630
+    }
+  },
+  {
+    "title": "snagr",
+    "slug": "snagr",
+    "logo": "snagr.png",
+    "url": "https://snagr.sh",
+    "verb": "launched",
+    "blurb": "revenue recovery for Polar stores that emails abandoned checkouts, failed renewals and churned customers back",
+    "summary": "Revenue recovery for Polar stores: abandoned checkouts, failed renewals, win-backs.",
+    "role": "solo · product and engineering",
+    "year": "2026",
+    "tech": [
+      "Next.js",
+      "Polar OAuth",
+      "QStash",
+      "Postgres",
+      "Claude"
+    ],
+    "cover": {
+      "src": "/images/projects/snagr.webp",
+      "width": 1200,
+      "height": 630
+    }
+  },
+  {
+    "title": "remoteupload",
+    "slug": "remoteupload",
+    "logo": "remoteupload.png",
+    "url": "https://remoteupload.vercel.app",
+    "verb": "built",
+    "blurb": "a file sharing platform that moves files off public PCs with a short code or QR, no login needed",
+    "summary": "Get files off a public PC with a short code or QR, no login needed.",
+    "role": "full stack",
+    "year": "2024",
+    "tech": [
+      "Next.js",
+      "shadcn/ui",
+      "S3",
+      "Redis"
+    ],
+    "cover": {
+      "src": "/images/projects/remoteupload.webp",
+      "width": 1200,
+      "height": 630
+    }
+  },
+  {
+    "title": "unboxd",
+    "slug": "unboxd",
+    "logo": "unboxd.png",
+    "url": "https://getunboxd.vercel.app",
+    "verb": "co-engineered",
+    "blurb": "an AI shopping extension that reads the reviews for you and suggests better buys",
+    "summary": "AI shopping extension that reads reviews and suggests better buys.",
+    "role": "co-engineer",
+    "year": "2024",
+    "tech": [
+      "Chrome Extension",
+      "React",
+      "OpenAI"
+    ],
+    "cover": null
+  }
+]

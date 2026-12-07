@@ -1,0 +1,26 @@
+export const metadata = {
+  title: "unboxd",
+  description: "A Chrome extension that reads product reviews for you, sums up what real buyers liked and hated, and suggests better buys.",
+  year: "2024",
+  role: "co-engineer",
+  tech: ["Chrome Extension", "React", "OpenAI"],
+  url: "https://getunboxd.vercel.app",
+  coverImage: null
+}
+
+## The idea
+
+A product page can have thousands of reviews, and the useful ones are buried. unboxd sits in the browser, reads the reviews on the page you're looking at, and gives you a short summary: what people liked, what keeps breaking, who the product is really for, and alternatives worth a look.
+
+## What I worked on
+
+unboxd was a team project. My part was:
+
+- the extension architecture: content scripts, the popup and messaging between them
+- pulling reviews out of product pages
+- the prompts that turn raw reviews into a consistent, skimmable summary
+
+## What I learned
+
+- Getting an LLM to give the same shape of answer every time is mostly prompt design and strict output formats.
+- Browser extensions have tight limits on state and performance, so do less work, later.

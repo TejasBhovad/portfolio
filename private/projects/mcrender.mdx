@@ -1,0 +1,44 @@
+export const metadata = {
+  title: "mcrender",
+  description: "A Minecraft thumbnail maker and 3D skin renderer in the browser. Built solo, grown to 40K+ monthly users with zero marketing spend.",
+  year: "2025 – now",
+  role: "solo · design, frontend, backend",
+  tech: ["Next.js", "Three.js", "React Three Fiber", "Polar", "Postgres", "Web Workers"],
+  url: "https://mcrender.net",
+  coverImage: { src: "/images/projects/mcrender.webp", width: 1200, height: 630, alt: "mcrender: posed Minecraft player renders" }
+}
+
+## What it is
+
+mcrender has had 100K+ unique visitors, 40K+ monthly users and 50K+ renders, all without a marketing budget.
+
+Minecraft YouTubers spend hours in Blender posing a character for one thumbnail. mcrender does it in the browser: type a username, pose the skin in 3D, and download. Under a minute, no Blender.
+
+It started as a skin renderer. It's now a full thumbnail editor with a pose studio, schematic builds, mobs and items from your own resource packs, effects, masks, size variants, and export to PNG up to 4K or a layered PSD. I designed and built all of it on my own and run it as a paid product on Polar.
+
+## The hard parts
+
+**Rendering a Minecraft player that looks right.** A Minecraft skin is a 64×64 texture on a box model, and naive rigging tears at the elbows and knees. I wrote custom bend, bevel and inner-shadow shaders and dual-quaternion skinning on top of Three.js and React Three Fiber, so limbs bend cleanly and renders match the in-game look.
+
+**Doing heavy work in the browser without freezing it.** Parsing NBT and `.mcstructure` schematics, importing whole worlds, cutting objects out of images with SAM 2.1 through transformers.js, and encoding PSD, GIF and MP4 all run in Web Workers. The editor stays responsive while a 4K export is being written.
+
+**Staying fast on weak devices.** Most of the audience is on school laptops and phones. I profiled in DevTools, found the bottleneck was asset loading and caching rather than the render loop, and fixed that instead of micro-optimising frames. That work is a big part of why growth stuck.
+
+<Gallery items={[
+  { src: "/images/projects/mcrender-renders.webp", alt: "Player renders" },
+  { src: "/images/projects/mcrender-avatars.webp", alt: "Avatar maker" },
+  { src: "/images/projects/mcrender-armor.webp", alt: "Armor trims" },
+  { src: "/images/projects/mcrender-thumbnails.webp", alt: "Thumbnails made with the editor" }
+]} />
+
+## Making it pay for itself
+
+mcrender runs on Polar with a free tier and two paid plans. I added regional pricing so creators outside the US see fair prices, abandoned-checkout recovery, and cancel offers. That recovery work later became its own product, [snagr](/projects/snagr).
+
+It also speaks to AI assistants: an MCP server, `llms.txt` and an OpenAPI spec mean ChatGPT and Claude can render skins and point people to the site. Search and AI answers bring in the traffic; there is no ad budget.
+
+## What I learned
+
+- Ship the smallest useful thing, then let users pull the roadmap. Most of the editor came from requests in Discord.
+- Profile before you optimise. The slow part was rarely where I guessed.
+- Pricing is a product feature. Regional prices and honest plan limits did more than any landing-page tweak.

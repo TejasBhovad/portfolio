@@ -1,0 +1,28 @@
+export const metadata = {
+  title: "remoteupload",
+  description: "Get files off a public PC without logging into anything. Upload, scan a QR or type a short code, and the file is on your phone.",
+  year: "2024",
+  role: "full stack",
+  tech: ["Next.js", "shadcn/ui", "AWS S3", "Redis", "REST"],
+  url: "https://remoteupload.vercel.app",
+  coverImage: { src: "/images/projects/remoteupload.webp", width: 1200, height: 630, alt: "remoteupload: share your files without login" }
+}
+
+## The problem
+
+On a library or college lab computer, getting a file to your own device means logging into email or cloud storage on a machine you don't trust, or hunting for a USB stick.
+
+## The fix
+
+remoteupload skips the login. Drop a file on the public PC and you get a short code and a QR. Scan it or type the code on your phone and the file is there.
+
+- Files go straight to **S3**.
+- **Redis** maps each short code and QR to its file URL, with an expiry, so links die on their own.
+- A responsive **Next.js + shadcn/ui** frontend built from reusable components talks to the REST endpoints, and works the same on a lab desktop and a phone.
+
+Cutting the flow down to "upload, scan, done" lifted user engagement by 40%.
+
+## What I learned
+
+- The best security feature here was removing the login entirely.
+- Short-lived keys in Redis are a simple, cheap way to make links expire without a cleanup job.
