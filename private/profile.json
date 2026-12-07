@@ -1,0 +1,44 @@
+{
+  "name": "Tejas Bhovad",
+  "site": "https://tejasbhovad.com",
+  "location": "Mumbai, India",
+  "email": "tejasbhovad@gmail.com",
+  "status": "open to full-time SDE roles",
+  "headline": "Full-stack engineer who ships products people actually use.",
+  "bio": "I build for the web end to end, from WebGL renderers to payment flows. My side project mcrender grew to 40K+ monthly users with zero marketing spend, and I've shipped production work at Weatherford, Vector Consulting and Vigovia.",
+  "about": [
+    "I'm a full-stack engineer from Mumbai. I like owning a product from the first commit to the support inbox: design, frontend, backend, payments, analytics, and the boring parts in between.",
+    "My biggest project is mcrender, a Minecraft thumbnail maker I built alone. It started as a skin renderer and grew into a full editor with posing, schematics, AI cutouts and PSD export. It now has 40K+ monthly users and pays for itself.",
+    "More recently I built snagr, which recovers lost revenue for Polar stores, and spent my internships on real-time data streaming at Weatherford and product UI at Vector and Vigovia."
+  ],
+  "stats": [
+    { "value": "100K+", "label": "visitors on mcrender" },
+    { "value": "40K+", "label": "monthly users" },
+    { "value": "50K+", "label": "renders made" },
+    { "value": "9.74", "label": "CGPA, B.Tech CSE" }
+  ],
+  "links": [
+    { "name": "github", "url": "https://github.com/TejasBhovad" },
+    { "name": "linkedin", "url": "https://www.linkedin.com/in/tejas-bhovad/" },
+    { "name": "twitter", "url": "https://twitter.com/tejas_bhovad" },
+    { "name": "youtube", "url": "https://www.youtube.com/@tejasbhovad" },
+    { "name": "email", "url": "mailto:tejasbhovad@gmail.com" }
+  ],
+  "education": {
+    "school": "Ramrao Adik Institute of Technology",
+    "degree": "B.Tech in Computer Science",
+    "grade": "CGPA 9.74",
+    "location": "Navi Mumbai",
+    "dates": "2022 – 2026"
+  },
+  "recognition": [
+    { "title": "PIWOT Imagine Hackathon", "detail": "finalist, top 2% of 15,000+ participants" },
+    { "title": "GDSC Hackaloud", "detail": "6th of 200+ teams" },
+    { "title": "Springer BIDA conference", "detail": "peer-reviewed paper accepted" }
+  ],
+  "skills": [
+    { "group": "frontend", "items": ["TypeScript", "React", "Next.js", "Three.js", "Tailwind CSS", "shadcn/ui"] },
+    { "group": "backend", "items": ["Node.js", "Go", "Python", "FastAPI", "C# / .NET", "REST", "WebSockets"] },
+    { "group": "data & tools", "items": ["PostgreSQL", "MongoDB", "Redis", "Docker", "PostHog", "Vercel", "Figma"] }
+  ]
+}

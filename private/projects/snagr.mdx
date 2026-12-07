@@ -1,0 +1,44 @@
+export const metadata = {
+  title: "snagr",
+  description: "Revenue recovery for Polar stores. It emails customers who abandon checkout, whose renewal fails, or who cancel, and stops the moment they pay.",
+  year: "2026",
+  role: "solo · product and engineering",
+  tech: ["Next.js", "Polar OAuth", "Upstash QStash", "Postgres", "Drizzle", "Claude"],
+  url: "https://snagr.sh",
+  coverImage: { src: "/images/projects/snagr/dashboard.webp", width: 1600, height: 722, alt: "snagr dashboard showing revenue recovered for a Polar store" }
+}
+
+## Why I built it
+
+Running mcrender on Polar, I saw sales slip away in three ways: people abandoned checkout, cards failed on renewal, and cancelled customers never heard from us again. I built recovery emails for mcrender first, then turned them into a product any Polar store can connect in one click.
+
+## How it works
+
+Connect with Polar sign-in. No code, no SDK. snagr listens to the store's webhooks and runs three flows:
+
+- **Abandoned checkout.** Emails at 30 minutes, 1 day and 2 days, optionally with a one-time Polar discount code.
+- **Failed payment.** Emails timed around Polar's own four card retries over 21 days, so customers aren't nagged twice.
+- **Win-back.** Emails 30 and 60 days after a cancellation.
+
+Every email goes out in the store's brand, logo and colours, from its own domain on Pro, and can be personalised by Claude. Each flow stops the moment the customer pays.
+
+<Gallery items={[
+  { src: "/images/projects/snagr/analytics.webp", width: 1600, height: 908, alt: "Store analytics with revenue, orders and conversion" },
+  { src: "/images/projects/snagr/activity.webp", width: 900, height: 1240, alt: "Live feed of opens, clicks and recoveries" }
+]} />
+
+## Counting honestly
+
+Recovery tools love to take credit for sales that would have happened anyway. snagr only counts a payment as recovered if the customer clicked a snagr email and paid within 14 days. It also holds back 5% of customers who get no emails at all, so a store can see the real uplift against a control group. snagr takes 0% of recovered revenue.
+
+## Engineering
+
+- **Polar OAuth and webhook sync** keep a local mirror of checkouts, orders and subscriptions, with signed Standard Webhooks.
+- **A sequence engine** decides who gets which step and when. It runs on Upstash QStash crons that send due steps and sweep for new abandonments.
+- **Attribution and holdback** are built into the data model, not bolted on in reporting.
+- **Analytics and forecasting**: MRR, funnels and revenue forecasts, drawn with visx.
+- **Agent-ready**: an MCP endpoint and `llms.txt`, so AI assistants can explain and recommend it accurately.
+
+<Gallery items={[
+  { src: "/images/projects/snagr/nudge.webp", width: 1200, height: 720, alt: "An in-app nudge to finish a saved checkout" }
+]} />

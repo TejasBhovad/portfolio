@@ -1,26 +1,55 @@
 [
   {
-    "title": "SDE Intern",
-    "company": "Vector Consulting Group",
-    "startDate": "January 2026",
-    "endDate": "Present",
-    "logo": "vector.jpeg",
-    "link": "https://in.linkedin.com/company/vector-consulting-group"
+    "title": "R&D Engineer Intern",
+    "company": "Weatherford",
+    "location": "Navi Mumbai",
+    "startDate": "Jun 2026",
+    "endDate": "Aug 2026",
+    "logo": "weatherford.png",
+    "link": "https://www.weatherford.com",
+    "stack": ["C#", ".NET", "WebSockets", "Avro"],
+    "points": [
+      "Migrated a real-time well-data service from WITSML 1.x to ETP 2.1 in C# and .NET, replacing SOAP/XML polling with a WebSocket publish/subscribe transport.",
+      "Implemented Avro-encoded ETP message handlers and subscription channels, streaming incremental well-log updates instead of repeated full-document fetches."
+    ]
   },
   {
-    "title": "Full Stack Engineer Intern",
+    "title": "SDE Intern",
+    "company": "Vector Consulting Group",
+    "location": "Thane",
+    "startDate": "Jan 2026",
+    "endDate": "May 2026",
+    "logo": "vector.jpeg",
+    "link": "https://in.linkedin.com/company/vector-consulting-group",
+    "stack": ["React", "Bootstrap"],
+    "points": [
+      "Maintained and extended a task management interface in React and Bootstrap, shipping responsive component updates that cut task completion time by 30%.",
+      "Built rapid prototypes from loose requirements, speeding up business decisions and client alignment on scope and timelines."
+    ]
+  },
+  {
+    "title": "SDE Intern",
     "company": "Vigovia",
-    "startDate": "August 2025",
-    "endDate": "December 2025",
+    "location": "Remote",
+    "startDate": "Aug 2025",
+    "endDate": "Dec 2025",
     "logo": "vigovia.jpeg",
-    "link": "https://in.linkedin.com/company/vigovia"
+    "link": "https://in.linkedin.com/company/vigovia",
+    "stack": ["React", "Go", "PostHog"],
+    "points": [
+      "Led frontend for a travel booking platform, turning Figma designs into pixel-accurate responsive interfaces that digitised 90% of offline operations and lifted engagement by 25%.",
+      "Designed RESTful Go endpoints and consumed them in React; integrated PostHog analytics, raising tracking accuracy by 35% and cutting booking errors by 20%."
+    ]
   },
   {
     "title": "Full Stack Intern",
     "company": "Oddmind Innovations",
-    "startDate": "July 2024",
-    "endDate": "August 2024",
+    "location": "Remote",
+    "startDate": "Jul 2024",
+    "endDate": "Aug 2024",
     "logo": "oddmind.jpeg",
-    "link": "https://in.linkedin.com/company/oddmind-innovations"
+    "link": "https://in.linkedin.com/company/oddmind-innovations",
+    "stack": ["Next.js"],
+    "points": []
   }
 ]

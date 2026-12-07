@@ -1,37 +1,21 @@
-export const Footer = () => {
-  const socials = [
-    {
-      name: "github",
-      link: "https://github.com/tejasbhovad",
-    },
-    {
-      name: "linkedin",
-      link: "https://www.linkedin.com/in/tejas-bhovad/",
-    },
-    {
-      name: "twitter",
-      link: "https://twitter.com/tejas_bhovad",
-    },
-    {
-      name: "youtube",
-      link: "https://www.youtube.com/@tejasbhovad",
-    },
-    {
-      name: "email",
-      link: "mailto:tejasbhovad@gmail.com",
-    },
-  ];
+export const Footer = ({ links = [] }) => {
   return (
-    <footer className="h-12 gap-1 sm:gap-2 w-full border-muted border-b-0 justify-center items-center flex">
-      {socials.map((social) => (
-        <a
-          key={social.name}
-          href={social.link}
-          className="flex px-2 sm:px-4 items-center gap-2 text-sm sm:text-base text-primary/50 font-semibold hover:underline"
-        >
-          {social.name}
-        </a>
-      ))}
+    <footer className="no-print mt-auto w-full border-t-2 border-muted px-4 sm:px-6 py-3 flex flex-col sm:flex-row gap-2 sm:gap-4 sm:items-center sm:justify-between">
+      <ul className="flex flex-wrap gap-x-4 gap-y-1">
+        {links.map((social) => (
+          <li key={social.name}>
+            <a
+              href={social.url}
+              target={social.url.startsWith("http") ? "_blank" : undefined}
+              rel={social.url.startsWith("http") ? "noopener noreferrer" : undefined}
+              className="text-sm sm:text-base text-primary/50 font-semibold hover:text-primary hover:underline underline-offset-4"
+            >
+              {social.name}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p className="text-sm text-primary/40">© {new Date().getFullYear()} tejas bhovad</p>
     </footer>
   );
 };
