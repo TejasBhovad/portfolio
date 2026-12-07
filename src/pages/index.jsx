@@ -2,8 +2,8 @@ import Sphere from "../components/sphere";
 import LinkContainer from "../components/link-container";
 import { Section, CellBar } from "../components/section";
 import { ExperienceList } from "../components/experience-list";
-import { Seo } from "../components/seo";
-import { getExperience, getProfile, getProjects } from "../lib/data";
+import { Seo, PERSON_ID, WEBSITE_ID } from "../components/seo";
+import { getExperience, getProfile, getProjects, SITE_URL } from "../lib/data";
 
 export default async function HomePage() {
   const [profile, experience, projects] = await Promise.all([
@@ -14,7 +14,19 @@ export default async function HomePage() {
 
   return (
     <>
-      <Seo title="Tejas Bhovad · full-stack engineer" description={profile.bio} />
+      <Seo
+        title="Tejas Bhovad · Full-stack engineer"
+        description="Tejas Bhovad is a full-stack engineer in Mumbai. He built mcrender to 40K+ monthly users and has shipped production work at Weatherford, Vector and Vigovia."
+        type="profile"
+        jsonLd={{
+          "@type": "ProfilePage",
+          "@id": `${SITE_URL}/#profile`,
+          url: `${SITE_URL}/`,
+          name: "Tejas Bhovad · Full-stack engineer",
+          isPartOf: { "@id": WEBSITE_ID },
+          mainEntity: { "@id": PERSON_ID },
+        }}
+      />
 
       {/* Hero */}
       <section className="w-full flex flex-col sm:flex-row border-b-2 border-muted">

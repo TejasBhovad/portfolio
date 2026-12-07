@@ -1,4 +1,4 @@
-import { Seo } from "../components/seo";
+import { Seo, PERSON_ID, breadcrumbs } from "../components/seo";
 import { Section, PageHeader } from "../components/section";
 import { Skills } from "../components/skills";
 import { getProfile } from "../lib/data";
@@ -8,7 +8,16 @@ export default async function AboutPage() {
 
   return (
     <>
-      <Seo title="About · Tejas Bhovad" description={profile.about[0]} path="/about" />
+      <Seo
+        title="About · Tejas Bhovad"
+        description="Tejas Bhovad is a full-stack engineer from Mumbai who owns products end to end: design, frontend, backend, payments and analytics. B.Tech CSE, CGPA 9.74."
+        path="/about"
+        type="profile"
+        jsonLd={[
+          { "@type": "AboutPage", url: "https://tejasbhovad.com/about", mainEntity: { "@id": PERSON_ID } },
+          breadcrumbs([["Home", "/"], ["About", "/about"]]),
+        ]}
+      />
 
       <PageHeader title="about" />
 

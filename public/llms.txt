@@ -1,0 +1,24 @@
+# Tejas Bhovad
+
+> Full-stack engineer in Mumbai, India. Builds and runs web products end to end: WebGL rendering, Go and .NET services, payments, analytics. B.Tech in Computer Science, CGPA 9.74.
+
+Tejas built mcrender alone, a browser-based Minecraft thumbnail maker and 3D skin renderer, and grew it to 100K+ unique visitors, 40K+ monthly users and 50K+ renders with no marketing spend. He has interned at Weatherford (real-time well-data streaming, C#/.NET, ETP 2.1 over WebSockets), Vector Consulting Group and Vigovia.
+
+## Pages
+
+- [Home](https://tejasbhovad.com/): summary, experience and projects
+- [Resume](https://tejasbhovad.com/resume): full resume; PDF at https://tejasbhovad.com/Tejas_Bhovad_Resume.pdf
+- [About](https://tejasbhovad.com/about): background, skills, recognition
+
+## Projects
+
+- [mcrender](https://tejasbhovad.com/projects/mcrender): Minecraft thumbnail maker and 3D skin renderer (Next.js, Three.js, React Three Fiber, Polar, Postgres). Live at https://mcrender.net
+- [snagr](https://tejasbhovad.com/projects/snagr): revenue recovery for Polar stores: abandoned checkouts, failed renewals, win-backs. Launched, early. Live at https://snagr.sh
+- [remoteupload](https://tejasbhovad.com/projects/remoteupload): move files off public PCs with a short code or QR, no login (Next.js, S3, Redis)
+- [unboxd](https://tejasbhovad.com/projects/unboxd): AI shopping extension that reads reviews and suggests better buys
+
+## Contact
+
+- Email: tejasbhovad@gmail.com
+- GitHub: https://github.com/TejasBhovad
+- LinkedIn: https://www.linkedin.com/in/tejas-bhovad/
