@@ -58,7 +58,7 @@ export default async function RootLayout({ children }) {
       </div>
 
       <div className="no-print">
-        <TriCol />
+        <TriCol edge="bottom" />
       </div>
     </div>
   );
