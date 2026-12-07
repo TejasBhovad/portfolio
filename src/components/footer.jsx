@@ -9,9 +9,9 @@ export const Footer = ({ links = [] }) => (
               href={social.url}
               target={external ? "_blank" : undefined}
               rel={external ? "noopener noreferrer" : undefined}
-              className="text-body font-semibold text-ink-muted hover:text-ink transition-colors"
+              className="text-body font-semibold font-display text-ink-muted hover:text-ink transition-colors"
             >
-              {social.name}
+              <span className="draw-line">{social.name}</span>
             </a>
           </li>
         );

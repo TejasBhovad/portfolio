@@ -29,10 +29,10 @@ export const ExperienceList = ({ experience }) => (
       exp.points.length ? (
         <li key={exp.company}>
           <details>
-            <summary className="-mx-2 px-2 py-1 rounded hover:bg-fill transition-colors">
+            <summary className="-mx-2 px-2 py-1 rounded hover:bg-fill active:bg-line transition-colors">
               <Head exp={exp} expandable />
             </summary>
-            <div className="flex flex-col gap-3 pt-2 pb-3">
+            <div className="details-body flex flex-col gap-3 pt-2 pb-3">
               <ul className="flex flex-col gap-2 list-disc pl-5 marker:text-ink-faint">
                 {exp.points.map((pt) => (
                   <li key={pt} className="text-ink-muted text-pretty">

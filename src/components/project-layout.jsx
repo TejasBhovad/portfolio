@@ -33,9 +33,9 @@ export default function ProjectLayout({ children, metadata, prev, next }) {
         {prev ? (
           <Link
             to={`/projects/${prev.slug}`}
-            className="flex flex-col gap-0.5 p-4 sm:p-6 border-r-2 border-muted hover:bg-fill transition-colors"
+            className="flex flex-col gap-0.5 p-4 sm:p-6 border-r-2 border-muted hover:bg-fill active:bg-line transition-colors duration-300"
           >
-            <span className="text-small text-ink-muted">← previous</span>
+            <span className="text-small text-ink-muted"><span aria-hidden="true" className="nudge nudge-w">←</span> previous</span>
             <span className="font-semibold">{prev.title}</span>
           </Link>
         ) : (
@@ -44,9 +44,9 @@ export default function ProjectLayout({ children, metadata, prev, next }) {
         {next ? (
           <Link
             to={`/projects/${next.slug}`}
-            className="flex flex-col items-end gap-0.5 p-4 sm:p-6 text-right hover:bg-fill transition-colors"
+            className="flex flex-col items-end gap-0.5 p-4 sm:p-6 text-right hover:bg-fill active:bg-line transition-colors duration-300"
           >
-            <span className="text-small text-ink-muted">next →</span>
+            <span className="text-small text-ink-muted">next <span aria-hidden="true" className="nudge nudge-e">→</span></span>
             <span className="font-semibold">{next.title}</span>
           </Link>
         ) : (

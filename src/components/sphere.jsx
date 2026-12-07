@@ -43,7 +43,7 @@ const Sphere = ({
             }}
           ></div>
           <h2
-            className="text-[75px] z-100 font-black leading-none tracking-tighter select-none"
+            className="font-display text-[75px] z-100 font-black leading-none tracking-tighter select-none"
             style={{
               color: textColor,
               letterSpacing: "-0.05em",

@@ -1,6 +1,6 @@
 // Full-width image cell with its intrinsic size set, so nothing shifts as it loads.
 export const Figure = ({ src, width = 1200, height = 630, alt, caption, eager = false, className = "" }) => (
-  <figure className={`flex flex-col bg-background ${className}`}>
+  <figure className={`group flex flex-col bg-background overflow-hidden ${className}`}>
     <img
       src={src}
       width={width}
@@ -29,7 +29,7 @@ export const Gallery = ({ items = [] }) => {
           key={item.src}
           {...item}
           caption={item.caption ?? item.alt}
-          className={odd && i === items.length - 1 ? "sm:col-span-2" : ""}
+          className={`reveal ${odd && i === items.length - 1 ? "sm:col-span-2" : ""}`}
         />
       ))}
     </div>

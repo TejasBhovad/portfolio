@@ -118,7 +118,7 @@ export default async function ResumePage() {
                     to={`/projects/${p.slug}`}
                     className="no-print text-small text-ink-muted hover:text-ink whitespace-nowrap transition-colors"
                   >
-                    case study →
+                    case study <span aria-hidden="true" className="nudge nudge-e">→</span>
                   </Link>
                 </div>
                 <Points items={p.points} />

@@ -32,11 +32,11 @@ export default async function WritingPage() {
                 href={post.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4 py-2.5 px-2 rounded hover:bg-fill transition-colors"
+                className="group flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-4 py-2.5 px-2 rounded hover:bg-fill active:bg-line transition-colors duration-300"
               >
                 <span className="text-body font-semibold text-pretty">
                   {post.title}{" "}
-                  <span aria-hidden="true" className="text-ink-faint group-hover:text-ink">
+                  <span aria-hidden="true" className="nudge nudge-ne text-ink-faint group-hover:text-ink">
                     ↗
                   </span>
                 </span>
